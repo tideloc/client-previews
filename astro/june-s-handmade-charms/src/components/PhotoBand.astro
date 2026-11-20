@@ -1,0 +1,22 @@
+---
+/** Three large photos, no cards: each one is a door into its part of the shop. */
+import { Picture } from 'astro:assets';
+import { kinds } from '../lib/charms';
+import { base } from '../lib/links';
+const big = { k: kinds[0], l: kinds[0].listings[2] };
+const side = [{ k: kinds[2], l: kinds[2].listings[1] }, { k: kinds[0], l: kinds[0].listings[1] }];
+---
+<section data-section="photos" aria-label="Charms in the shop" class="bg-ground border-b-2 border-ink">
+  <div class="grid lg:grid-cols-[1.6fr_1fr]">
+    <a href={`${base}/shop/#${big.k.id}`} class="block relative lg:border-r-2 border-ink aspect-square lg:aspect-auto">
+      <Picture src={big.l.photo} widths={[640, 1024]} formats={['avif', 'webp']} sizes="(min-width: 1024px) 60vw, 100vw" alt={big.l.alt} loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+    </a>
+    <div class="grid grid-cols-2 lg:grid-cols-1">
+      {side.map((s, i) => (
+        <a href={`${base}/shop/#${s.k.id}`} class={`block border-ink border-t-2 lg:border-t-0 ${i === 0 ? 'border-r-2 lg:border-r-0 lg:border-b-2' : ''}`}>
+          <Picture src={s.l.photo} widths={[480, 800]} formats={['avif', 'webp']} sizes="(min-width: 1024px) 40vw, 50vw" alt={s.l.alt} loading="lazy" class="w-full h-full object-cover aspect-square lg:aspect-[4/3]" />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

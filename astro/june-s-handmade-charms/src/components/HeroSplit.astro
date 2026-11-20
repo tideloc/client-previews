@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import hero from '../assets/gen-hero.jpg';
+import { base } from '../lib/links';
+import { siteContent } from '../lib/site';
+const a = siteContent.announcement;
+---
+<section data-section="hero" class="grid lg:grid-cols-2 border-b-2 border-ink">
+  <div class="bg-primary text-ground px-5 py-10 sm:px-10 lg:px-14 lg:py-20 flex flex-col justify-center order-2 lg:order-1">
+    <h1 class="font-display font-extrabold leading-[0.92] text-[3.1rem] sm:text-7xl xl:text-[5.5rem]">
+      Handmade charms from Moonee Ponds.
+      <span class="block text-accent mt-3">Made by June.</span>
+    </h1>
+    <p class="mt-6 text-xl sm:text-2xl max-w-md text-ground/90">For phones, bookmarks, bags and keys.</p>
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <a href={`${base}/shop/`} class="inline-block bg-accent text-ink font-semibold text-lg rounded-full px-7 py-3.5 hover:bg-ground">Shop the charms</a>
+      <a href={`${base}/contact/`} class="font-semibold underline underline-offset-4 hover:text-accent">Message June</a>
+    </div>
+  </div>
+  <div class="order-1 lg:order-2 h-44 sm:h-72 lg:h-auto lg:min-h-[38rem] relative">
+    <Picture src={hero} widths={[640, 928]} formats={['avif', 'webp']} sizes="(min-width: 1024px) 50vw, 100vw"
+      alt="Four beaded charms on linen: a phone strap, a tasselled bookmark, a bag clip and a keychain"
+      loading="eager" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
+    <!-- Shop note: the portal-driven announcement, set as a swing tag on the hero photo -->
+    <div data-tl="announcement" hidden={!a.enabled} class="hidden lg:flex absolute right-8 top-0 flex-col items-center">
+      <span aria-hidden="true" class="block w-[3px] h-14 bg-ink"></span>
+      <span aria-hidden="true" class="block h-5 w-5 rounded-full bg-accent border-[3px] border-ink"></span>
+      <span aria-hidden="true" class="block w-[3px] h-3 bg-ink"></span>
+      <div class="w-60 bg-ground text-ink border-[3px] border-ink rounded-2xl px-5 py-4">
+        <p class="font-semibold uppercase tracking-[0.16em] text-xs text-ink">Shop note</p>
+        <p class="mt-2 font-display font-bold text-lg leading-snug" data-tl="announcement.text">{a.text}</p>
+      </div>
+    </div>
+  </div>
+</section>

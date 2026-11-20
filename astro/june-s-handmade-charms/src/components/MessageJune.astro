@@ -1,0 +1,30 @@
+---
+import { Picture } from 'astro:assets';
+import bag from '../assets/gen-bag-1.jpg';
+import EnquiryForm from './EnquiryForm.astro';
+---
+<section data-section="contact" aria-labelledby="msg-h" class="bg-primary text-ground">
+  <div class="mx-auto max-w-6xl px-5 py-14 sm:py-20 grid gap-10 lg:grid-cols-2">
+    <div>
+      <h1 id="msg-h" class="font-display font-extrabold text-6xl sm:text-7xl leading-none">Message June</h1>
+      <p class="mt-5 text-xl text-ground/90 max-w-md">Ask about a charm you have seen in the shop, or anything else.</p>
+      <p class="mt-3 text-ground/80">June's Handmade Charms, Moonee Ponds, Victoria.</p>
+      <Picture src={bag} widths={[480, 800]} formats={['avif', 'webp']} sizes="(min-width: 1024px) 480px, 92vw" alt="Beaded bag charm with a brass clip hanging from a canvas tote handle" loading="lazy" class="mt-8 w-full aspect-[4/3] object-cover rounded-2xl border-[3px] border-ink" />
+    </div>
+    <div class="bg-ground text-ink rounded-2xl border-[3px] border-ink p-6 sm:p-8 self-start">
+      <EnquiryForm kind="enquiry" site="June's Handmade Charms"
+        fields={[
+          { name: 'name', label: 'Your name', required: true },
+          { name: 'email', label: 'Email', type: 'email', required: true },
+          { name: 'about', label: 'Which charm (if any)' },
+          { name: 'message', label: 'Your message', type: 'textarea', required: true },
+        ]}
+        submitLabel="Send to June" successText="Thanks. Your message has been sent."
+        inputClass="w-full border-2 border-ink rounded-lg bg-ground px-3 py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+        buttonClass="bg-ink text-ground font-semibold rounded-full px-7 py-3 hover:bg-secondary" />
+    </div>
+  </div>
+</section>
+<script is:inline>
+  (function () { var a = new URLSearchParams(location.search).get('about'), f = document.getElementById('f-about'); if (a && f) f.value = a; })();
+</script>

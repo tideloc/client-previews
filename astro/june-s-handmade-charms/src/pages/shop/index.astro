@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ListingTile from '../../components/ListingTile.astro';
+import { kinds } from '../../lib/charms';
+const all = kinds.flatMap((k) => k.listings.map((l) => ({ k, l })));
+---
+<Base title="Shop | June's Handmade Charms"
+  description="Shop handmade phone charms, bookmark charms, bag charms and keychains by June, from Moonee Ponds, Victoria.">
+  <Header slot="header" />
+  <section data-section="shop-intro" class="bg-accent border-b-2 border-ink">
+    <div class="mx-auto max-w-6xl px-5 py-12 sm:py-16">
+      <h1 class="font-display font-extrabold text-6xl sm:text-8xl leading-none">Shop the charms</h1>
+      <p class="mt-5 text-lg max-w-xl">These are sample listings. Each one gets June's own photo, name and price before the shop opens.</p>
+      <nav aria-label="Kinds of charm" class="mt-8">
+        <ul class="flex flex-wrap gap-3" id="kind-filter">
+          <li><button type="button" data-filter="all" aria-pressed="true" class="bg-ink text-ground border-[3px] border-ink rounded-full px-5 py-2 font-semibold">All charms</button></li>
+          {kinds.map((k) => <li><button type="button" data-filter={k.id} id={k.id} aria-pressed="false" class="bg-ground text-ink border-[3px] border-ink rounded-full px-5 py-2 font-semibold">{k.name}</button></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+  <section data-section="shop" aria-label="Listings" class="bg-ground">
+    <div id="listings" class="mx-auto max-w-6xl px-5 py-12 sm:py-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {all.map((x) => <ListingTile photo={x.l.photo} alt={x.l.alt} kind={x.k.single} kindId={x.k.id} />)}
+    </div>
+  </section>
+  <Footer slot="footer" />
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('#kind-filter button'), tiles = document.querySelectorAll('#listings [data-kind]');
+      function show(f) {
+        tiles.forEach(function (t) { t.hidden = f !== 'all' && t.dataset.kind !== f; });
+        btns.forEach(function (b) { var on = b.dataset.filter === f; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('bg-ink', on); b.classList.toggle('text-ground', on); b.classList.toggle('bg-ground', !on); b.classList.toggle('text-ink', !on); });
+      }
+      btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.filter); }); });
+      var h = location.hash.slice(1); if (h && document.querySelector('#kind-filter [data-filter="' + h + '"]')) show(h);
+    })();
+  </script>
+</Base>

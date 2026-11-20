@@ -1,0 +1,14 @@
+---
+import { Picture } from 'astro:assets';
+import { base } from '../lib/links';
+interface Props { photo: ImageMetadata; alt: string; kind: string; kindId: string; sizes?: string }
+const { photo, alt, kind, kindId, sizes = '(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw' } = Astro.props;
+---
+<article data-kind={kindId} class="bg-ground border-[3px] border-ink rounded-2xl overflow-hidden">
+  <Picture src={photo} widths={[480, 800, 1024]} formats={['avif', 'webp']} sizes={sizes} alt={alt} loading="lazy" class="w-full aspect-square object-cover" />
+  <div class="flex items-center justify-between gap-3 px-4 py-3 border-t-[3px] border-ink">
+    <h3 class="font-display font-bold text-xl">{kind}</h3>
+    <span class="shrink-0 rounded-full bg-primary text-ground text-xs font-semibold uppercase tracking-wider px-3 py-1">Sample</span>
+  </div>
+  <a href={`${base}/contact/?about=${encodeURIComponent(kind)}`} class="block px-4 py-3 border-t-[3px] border-ink font-semibold hover:bg-accent">Ask June about this one <span aria-hidden="true">&rarr;</span></a>
+</article>

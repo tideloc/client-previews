@@ -1,0 +1,13 @@
+{
+  "slug": "june-s-handmade-charms",
+  "version": 1,
+  "updatedAt": "2026-11-20T00:00:00.000Z",
+  "businessName": "June's Handmade Charms",
+  "hours": [],
+  "holidays": [],
+  "announcement": { "enabled": true, "text": "Example site. The photos are stand-ins until June's own charms are photographed." },
+  "contact": { "phone": "", "email": "", "address": "", "suburb": "Moonee Ponds", "state": "VIC", "postcode": "3039" },
+  "priceList": [],
+  "social": {},
+  "openingHoursSpecification": []
+}

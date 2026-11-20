@@ -1,0 +1,30 @@
+---
+import { base, nav } from '../lib/links';
+import { kinds } from '../lib/charms';
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-ground pb-16">
+  <div class="mx-auto max-w-6xl px-5 py-12 grid gap-10 md:grid-cols-3">
+    <div>
+      <p class="font-display font-extrabold text-3xl text-accent">June's</p>
+      <p class="font-semibold uppercase tracking-[0.16em] text-xs mt-1">Handmade Charms</p>
+      <p class="mt-4 text-ground/80">Moonee Ponds, Victoria.</p>
+    </div>
+    <div>
+      <h2 class="font-display font-bold text-lg">What June makes</h2>
+      <ul class="mt-3 space-y-2">
+        {kinds.map((k) => <li><a class="underline underline-offset-4 hover:text-accent" href={`${base}/shop/#${k.id}`}>{k.name}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-display font-bold text-lg">Pages</h2>
+      <ul class="mt-3 space-y-2">
+        <li><a class="underline underline-offset-4 hover:text-accent" href={`${base}/`}>Home</a></li>
+        {nav.map((n) => <li><a class="underline underline-offset-4 hover:text-accent" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-ground/20">
+    <p class="mx-auto max-w-6xl px-5 py-5 text-sm text-ground/70">&copy; {year} June's Handmade Charms, Moonee Ponds VIC 3039. Example photos are stand-ins.</p>
+  </div>
+</footer>

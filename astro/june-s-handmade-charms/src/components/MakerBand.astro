@@ -1,0 +1,18 @@
+---
+import { Picture } from 'astro:assets';
+import bench from '../assets/gen-bench.jpg';
+---
+<section data-section="maker" aria-labelledby="maker-h" class="bg-accent text-ink border-y-2 border-ink">
+  <div class="mx-auto max-w-6xl px-5 py-14 sm:py-20 grid gap-10 lg:grid-cols-[1.25fr_1fr] items-center">
+    <div>
+      <h2 id="maker-h" class="font-semibold uppercase tracking-[0.16em] text-sm">In June's words</h2>
+      <blockquote class="mt-4 font-display font-extrabold leading-[0.98] text-[2.5rem] sm:text-6xl lg:text-[4.2rem]">
+        &ldquo;I make charms for phones, bookmarks, bags, keychains.&rdquo;
+      </blockquote>
+      <p class="mt-6 text-lg max-w-lg">June makes the charms. This site is where she sells them.</p>
+    </div>
+    <Picture src={bench} widths={[640, 1024, 1376]} formats={['avif', 'webp']} sizes="(min-width: 1024px) 480px, 100vw"
+      alt="Hands threading beads at a workbench with wooden trays of beads and cord"
+      loading="lazy" class="w-full aspect-[4/3] object-cover rounded-2xl border-[3px] border-ink" />
+  </div>
+</section>
