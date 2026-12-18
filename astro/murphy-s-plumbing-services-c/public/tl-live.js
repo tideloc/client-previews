@@ -73,7 +73,8 @@
       var c = d.contact;
       setText("contact.phone", c.phone);
       setText("contact.email", c.email);
-      var addr = [c.address, [c.suburb, c.state, c.postcode].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+      // The portal defaults state to "NSW"; a state on its own is not an address.
+      var addr = (c.address || c.suburb) ? [c.address, [c.suburb, c.state, c.postcode].filter(Boolean).join(" ")].filter(Boolean).join(", ") : "";
       setText("contact.address", addr, c.mapUrl || (addr ? "https://www.google.com/maps/search/" + encodeURIComponent(addr) : "#"));
     }
     if (d.priceList) rebuildPrices(d.priceList);
