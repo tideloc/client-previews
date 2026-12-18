@@ -1,6 +1,9 @@
 ---
-/** Demo enquiry form. Posts JSON to the CRM demo endpoint (emails Blake, no DB write).
+/** Enquiry form. On concept previews it posts to the CRM demo endpoint (emails Blake, no
+ *  DB write). On the client's live build (PUBLIC_LIVE=1) it posts to the site enquiry
+ *  endpoint keyed by the CRM's publicSlug, which emails the client with Blake bcc'd.
  *  Style via the class props so it matches the site; keep labels visible. */
+import { siteContent } from '../lib/site';
 interface Field { name: string; label: string; type?: 'text' | 'email' | 'tel' | 'textarea'; required?: boolean; placeholder?: string }
 interface Props {
   kind: string;          // "enquiry", "quote", "booking", "running-list"
@@ -18,9 +21,13 @@ const {
   inputClass = 'w-full border border-ink/20 bg-transparent px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
   buttonClass = 'bg-primary text-ground px-5 py-3 font-semibold',
 } = Astro.props;
-const endpoint = 'https://crm.tideloc.com.au/api/demo/enquiry';
+const live = import.meta.env.PUBLIC_LIVE === '1';
+const endpoint = live
+  ? `https://portal.tideloc.com.au/api/portal/site/${siteContent.slug}/enquiry`
+  : 'https://crm.tideloc.com.au/api/demo/enquiry';
+const fallbackEmail = siteContent.contact.email;
 ---
-<form data-enquiry-form data-kind={kind} data-site={site} action={endpoint} method="post" class={cls} novalidate>
+<form data-enquiry-form data-kind={kind} data-site={site} data-live={live ? "1" : undefined} action={endpoint} method="post" class={cls} novalidate>
   {fields.map((f) => (
     <div>
       <label for={`f-${f.name}`} class="block text-sm mb-1">{f.label}{f.required ? ' *' : ''}</label>
@@ -35,7 +42,7 @@ const endpoint = 'https://crm.tideloc.com.au/api/demo/enquiry';
     <p data-status class="text-sm mt-2" aria-live="polite"></p>
   </div>
 </form>
-<script is:inline define:vars={{ successText }}>
+<script is:inline define:vars={{ successText, fallbackEmail }}>
   document.querySelectorAll('form[data-enquiry-form]').forEach((form) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -49,12 +56,14 @@ const endpoint = 'https://crm.tideloc.com.au/api/demo/enquiry';
       try {
         const res = await fetch(form.action, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...data, kind: form.dataset.kind, site: form.dataset.site, page: location.href }),
+          // The client's own enquiry email lists every field it is sent, so the live
+          // build leaves out the preview-only labels.
+          body: JSON.stringify(form.dataset.live ? { ...data, page: location.href } : { ...data, kind: form.dataset.kind, site: form.dataset.site, page: location.href }),
         });
         if (!res.ok) throw new Error(String(res.status));
         form.innerHTML = `<p class="text-lg">${successText}</p>`;
       } catch {
-        status.textContent = 'That did not send. Please email info@murphysplumbingservices.com.au instead.';
+        status.textContent = 'That did not send. Please email ' + fallbackEmail + ' instead.';
       }
     });
   });
